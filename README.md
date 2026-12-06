@@ -63,3 +63,7 @@ Project files
 [Project report](docs/REPORT.md)
 
 This project uses small sample APIs and does not test a live service.
+
+Evaluation guide
+
+See the [evaluation guide](docs/evaluation-guide.md) for a repeatable check, result interpretation, and limitations.

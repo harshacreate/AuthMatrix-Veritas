@@ -130,11 +130,17 @@ def _to_json(result: Dict) -> Dict:
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description="Score authorization probes across apps.")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--check", action="store_true", help="fail if the sample controls regress")
     args = ap.parse_args(argv)
     result = evaluate()
     print(json.dumps(_to_json(result), indent=2) if args.json else "", end="")
     if not args.json:
         _print(result)
+    if args.check:
+        passed = (result["secure"]["secure"]
+                  and not result["deny_all"]["secure"]
+                  and result["vulnerable"]["flaw_recall"] == 1.0)
+        raise SystemExit(0 if passed else 1)
 
 
 if __name__ == "__main__":
